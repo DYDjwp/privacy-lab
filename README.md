@@ -1,0 +1,27 @@
+# Trace Lab v0.5 — GitHub Pages + Cloudflare Worker
+
+15 independent experiment pages, directory homepage, local SPCSS CSS. The canonical site is `https://privacy.bearcsclub.com`; the existing Worker is `https://privacy.evandou0908.workers.dev`. No database or application-level logging. Network tests run on explicit interaction. GitHub and Cloudflare may independently process and retain platform/security logs. Random lab IDs are stored only in the browser and can be cleared.
+
+## 1. Cloudflare Worker (existing `privacy` Worker)
+
+Back up the current Worker code first. Cloudflare Dashboard → Workers & Pages → privacy → Edit code. Replace the default script with all the contents of `worker/worker.mjs`, then click Deploy. No bindings, secrets, custom API domain or second Worker required. Keep workers.dev enabled. Check the root URL returns JSON with `version: "0.5"`. Avoid enabling application request logging for this demo. Alternatively, after reviewing the existing Worker's settings, use `cd worker` then `npx wrangler@4 login` and `npx wrangler@4 deploy`. Dashboard edit is recommended to preserve existing unrelated configuration.
+
+## 2. GitHub Pages
+
+Create a repository and upload the contents of this ZIP (not an extra enclosing directory). Settings → Pages → Deploy from a branch → `main` and `/docs`. In Cloudflare DNS, create CNAME `privacy` pointing to `<GitHub owner>.github.io` (replace with actual repository owner, not the repo URL); DNS only initially. Verify there is no conflicting record or Worker custom domain on `privacy.bearcsclub.com`. In GitHub Pages set Custom domain to `privacy.bearcsclub.com` and enable Enforce HTTPS when available. Verify ownership using GitHub's domain verification instructions. The docs/CNAME and docs/.nojekyll files are already supplied; include hidden files when uploading.
+
+The canonical site is needed for network tests, because the Worker only allows that origin by default. Browser-local tests can be opened from docs/index.html before deployment. No Node build is needed for Pages.
+
+## 3. Test deployed site
+
+* Open the homepage. No experimental JavaScript runs there. Select Network & referrer → Inspect cross-site request. The Worker returns its actual received metadata. GitHub Pages cannot echo server request headers, so the other control is direct top-level navigation to the Worker, not a same-origin API on Pages.
+* Cross-site storage: load the tracker frame and create/check/clear sample IDs. Compare against the Worker as a top-level tab. No second independent top-level website is configured by default.
+* Request map: request a real same-origin static CSS file and two cross-site Worker resources. Failure is inconclusive; pixel is fetched through CORS, not a covert beacon.
+* HTTP-only cookie: open the top-level Worker control. Create, reload, check, and clear. Cookie is host-only, HttpOnly, Secure, SameSite=Strict, expires after 24 hours. It is not a cookie on the GitHub Pages host.
+* Optional Site B: deploy optional-site-b/ to a distinct registrable domain (e.g. a new pages.dev project); fill its exact HTTPS origin in SITE_B_ORIGIN in worker.mjs and redeploy. The tracker URL in Site B is already filled. Compare the two embedded contexts, and clear the random IDs in each context. Different subdomains of bearcsclub.com are not distinct sites.
+
+## Tests and limitations
+
+`node --test tests/worker.test.mjs` passes six local mock Request/Response tests (health, CORS, metadata filtering, navigation, pixel, embedded script syntax, cookie create/check/clear). All 16 main site HTML documents' local links were checked; JS syntax checked. No live deployment performed. Actual Cloudflare TLS, GitHub Pages DNS, browser CORS and cookie behavior require live testing after deployment. GitHub Pages does not apply Cloudflare Pages `_headers`; the original referrer meta tag is retained, and Worker responses carry their own security headers.
+
+SPCSS license: docs/assets/LICENSE-spcss.md. GitHub custom domain instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
