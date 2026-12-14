@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../docs/assets/experiments.js',import.meta.url),'utf8');
+const cut=source.lastIndexOf('const selected=Number(document.body.dataset.experiment);');
+assert.ok(cut>0);
+const a=vm.runInNewContext(source.slice(0,cut)+'\n({newTrail,keepTrail,trailPoints,trailPath,signatureOK,signatureComparison,signalResult,compareSignals,textLength,scrollPercent,topicProfile})');
+test('bounded trail retains samples across a long session',()=>{const t=a.newTrail();for(let i=0;i<100000;i++){a.keepTrail(t,[i,i,i<40000?0:1]);assert.ok(a.trailPoints(t).length<=600)}const p=a.trailPoints(t);assert.equal(p[0][3],0);assert.equal(p.at(-1)[3],99999);assert.ok(p.some(x=>x[3]>10000&&x[3]<20000));assert.ok(p.some(x=>x[3]>40000&&x[3]<50000))});
+test('separate pointer segments are not joined',()=>{assert.equal(a.trailPath([[1,2,0],[3,4,0],[5,6,1]]),'M1 2 L3 4 M5 6')});
+test('unavailable signatures are not counted as changes',()=>{assert.equal(a.signatureComparison('12345678','Readback error'),'Unavailable');assert.equal(a.signatureComparison(null,'12345678'),'Run again to compare');assert.equal(a.signalResult('Audio checksum','bogus','bogus'),'Limited');assert.equal(a.signalResult('Canvas checksum','12345678','12345678'),'Same');assert.equal(a.signalResult('Canvas checksum','12345678','87654321'),'Changed');assert.equal(a.signalResult('Language','Not exposed','en'),'Limited');assert.equal(a.compareSignals(['Language','Audio checksum'],{Language:'en','Audio checksum':'Unavailable'},{Language:'zh','Audio checksum':'Unavailable'}).Changed,1)});
+test('toy recommendation requires enough distinct choices and a majority',()=>{assert.equal(a.topicProfile({Technology:2,Sports:0}).topic,null);assert.equal(a.topicProfile({Technology:2,Sports:1}).topic,'Technology');assert.equal(a.topicProfile({Technology:2,Sports:2}).topic,null);assert.equal(a.topicProfile({Technology:2,Sports:1,Food:1}).topic,null)});
+test('Unicode character counts and reading bounds',()=>{assert.equal(a.textLength('😀'),1);assert.equal(a.textLength('👨‍👩‍👧‍👦'),1);assert.equal(a.scrollPercent(-20,500,200),0);assert.equal(a.scrollPercent(900,500,200),100);assert.equal(a.scrollPercent(0,200,200),0)});
