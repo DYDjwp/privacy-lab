@@ -28,3 +28,6 @@ SPCSS license: docs/assets/LICENSE-spcss.md. GitHub custom domain instructions: 
 
 ## Frontend v0.9
 The local experiments retain their existing scope. The mouse trail uses bounded adaptive sampling (maximum 600 displayed points); repeat story visits do not affect the toy recommendation; typing counts grapheme clusters when supported; reading scroll is clamped; browser comparisons use the same canvas drawing as the standalone experiment and distinguish unavailable signals. Snapshot format v2 requires a fresh baseline. Run `node --test tests/algorithms.test.mjs tests/worker.test.mjs` with a recent Node.js version. No Worker API or deployment changes are required.
+
+## Frontend v1.0 — guided explainer
+All 15 experiments include an everyday scenario, a three-step mechanism, explicit evidence limits, a follow-up comparison, optional knowledge check, and links to a related experiment and MDN. The device clues example uses a fixed fictional population, not real user data or a uniqueness estimate. No new analytics, storage, or Worker endpoints are introduced.
