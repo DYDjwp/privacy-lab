@@ -62,19 +62,19 @@ function friendlyResult(id,rows){
 function renderFriendly(id,rows,out){
  const data=friendlyResult(id,rows);let top=out.querySelector('.friendly-result'),details=out.querySelector('details.raw-results');
  if(!top||!details){out.replaceChildren();top=el('section',undefined,'friendly-result');details=el('details',undefined,'raw-results');details.append(el('summary','Show technical details'),el('div',undefined,'raw-body'));out.append(top,details)}
- top.replaceChildren(el('h3',data.headline),el('p',data.explanation,'result-explanation'));const list=el('dl',undefined,'plain-facts');for(const [label,value] of data.facts){const item=el('div');item.append(el('dt',label),el('dd',value));list.append(item)}if(data.facts.length)top.append(list);
+ out.classList.add('has-results');const jump=document.querySelector('.findings-link');if(jump)jump.hidden=false;top.replaceChildren(el('h3',data.headline),el('p',data.explanation,'result-explanation'));const list=el('dl',undefined,'plain-facts');for(const [label,value] of data.facts){const item=el('div');item.append(el('dt',label),el('dd',value));list.append(item)}if(data.facts.length)top.append(list);
  const raw=details.querySelector('.raw-body');raw.replaceChildren();for(const [k,value] of rows){const row=el('div',undefined,'kv');row.append(el('span',k),el('span',String(value)));raw.append(row)}
 }
 function upgradeGuide(id){
  const item=GUIDE.find(x=>x[1]===id);if(!item)return;
  const [slug,key,title,tech,desc,lesson,protect,mode]=item;
- document.title=title+' · Trace Lab';document.querySelector('h1').textContent=title;const intro=document.querySelector('.intro');intro.textContent=desc;intro.after(el('p',mode,'lab-mode'));
- const tags=document.querySelectorAll('.tag');if(tags[0])tags[0].textContent='1. Try it';if(tags[1])tags[1].textContent='2. What did we learn?';
+ document.title=title+' · Trace Lab';document.querySelector('h1').textContent=title;const intro=document.querySelector('.intro');intro.textContent=desc;intro.after(el('p',mode,'lab-mode'));document.body.classList.add('experiment-page');if([4,5,6,8].includes(id))document.body.classList.add('scenario-page');
+ const tags=document.querySelectorAll('.tag');if(tags[0])tags[0].textContent='Try it';if(tags[1])tags[1].textContent='What the site learned';
  $('run-status').textContent='Ready when you are';const empty=$('evidence').querySelector('.empty');if(empty)empty.textContent='Try the experiment to reveal what the page or test server actually sees.';
- const note=document.querySelector('.half .note'),section=el('section',undefined,'explanation');section.append(el('h2','3. What this means for your privacy'),el('p',lesson),el('h3','What you can do'),el('p',protect));
+ const note=document.querySelector('.half .note'),section=el('section',undefined,'explanation');section.append(el('h2','What this means for your privacy'),el('p',lesson),el('h3','What you can do'),el('p',protect));
  const detail=el('details',undefined,'technical');detail.append(el('summary','About the technique: '+tech));if(note){detail.append(el('p',note.textContent.replace(/^Why it matters/,'').trim()));note.remove()}section.append(detail);
  const nav=document.querySelector('.page-nav');nav.before(section);for(const a of nav.querySelectorAll('a')){const other=GUIDE.find(x=>a.getAttribute('href')===x[0]+'.html');if(other)a.textContent=(a.textContent.startsWith('←')?'← ':'')+other[2]+(a.textContent.endsWith('→')?' →':'')}
- const small=document.querySelector('header .small');if(small)small.textContent='An interactive privacy guide';const foot=document.querySelector('footer');if(foot?.firstChild?.nodeType===3)foot.firstChild.nodeValue=foot.firstChild.nodeValue.replace('v0.5','v0.7');
+ const small=document.querySelector('header .small');if(small)small.textContent='An interactive privacy guide';const foot=document.querySelector('footer');if(foot?.firstChild?.nodeType===3)foot.firstChild.nodeValue=foot.firstChild.nodeValue.replace('v0.5','v0.8');
  if([4,5,6,8].includes(id))$('evidence').setAttribute('aria-live','off');
 }
 
@@ -82,7 +82,7 @@ function upgradeGuide(id){
 // v0.7: consent-based everyday scenarios. Nothing here sends data or writes storage.
 function sceneShell(name,description){
  const scene=add('section',undefined,'scene');const head=el('div',undefined,'scene-head');
- head.append(el('strong',name),el('span','Practice website','scene-label'));scene.append(head,el('p',description,'scene-intro'));
+ head.append(el('strong',name),el('span','Fictional demo','scene-label'));scene.append(head,el('p',description,'scene-intro'));
  return scene;
 }
 function sceneAction(parent,label,fn,primary=false){const b=button(label,fn,primary);b.type='button';parent.append(b);return b}
@@ -100,7 +100,7 @@ function mockNews(){
  const scene=sceneShell('The Daily Edit','A small fictional magazine. Pick whatever sounds interesting.');
  const controls=sceneControls(scene),status=sceneStatus(scene,'Choose Start to enable the local experiment.');
  const feed=el('div',undefined,'news-feed'),article=el('article',undefined,'news-article'),ad=el('aside',undefined,'news-ad');
- article.hidden=true;ad.hidden=true;scene.append(feed,article,ad);
+ const layout=el('div',undefined,'news-layout');const reading=el('div',undefined,'news-reading');const placeholder=()=>article.replaceChildren(el('span','Reading room','story-topic'),el('h3','Choose a story'),el('p','Open any headline to read it here.'));placeholder();article.hidden=false;ad.hidden=true;reading.append(article,ad);layout.append(feed,reading);scene.append(layout);
  const stories=[
  ['Technology','A phone that lasts all weekend','A fictional design team is testing a simpler phone with a larger battery. Its goal is to make people less dependent on a charger.'],
  ['Sports','The underdogs win the final','A fictional local team came from behind in the last quarter. Fans are still talking about the unexpected comeback.'],
@@ -113,29 +113,29 @@ function mockNews(){
  ];
  const recommendations={Technology:['A smarter desk setup','Sample ad: compact computer accessories'],Sports:['Ready for your next game?','Sample ad: sports equipment'],Travel:['Your next weekend escape','Sample ad: travel guide'],Food:['Try something delicious','Sample ad: cooking kit']};
  let active=false,shown=false,scores={Technology:0,Sports:0,Travel:0,Food:0},events=[];
- const cards=stories.map(([topic,title,body])=>{const card=el('button',undefined,'news-story');card.type='button';card.disabled=true;card.append(el('span',topic,'story-topic'),el('strong',title),el('span','Read story →','story-link'));card.onclick=()=>{if(!active)return;scores[topic]++;events.push(title);if(events.length>20)events.shift();article.replaceChildren(el('span',topic,'story-topic'),el('h3',title),el('p',body));article.hidden=false;status.textContent=topicProfile(scores).total+' story openings recorded locally.';reveal.disabled=false;if(shown)report()};feed.append(card);return card});
+ const cards=stories.map(([topic,title,body])=>{const card=el('button',undefined,'news-story');card.type='button';card.disabled=true;card.dataset.topic=topic;card.setAttribute('aria-pressed','false');card.append(el('span',topic,'story-topic'),el('strong',title),el('span','Read story →','story-link'));card.onclick=()=>{if(!active)return;scores[topic]++;events.push(title);if(events.length>20)events.shift();article.replaceChildren(el('span',topic,'story-topic'),el('h3',title),el('p',body));article.hidden=false;cards.forEach(c=>c.setAttribute('aria-pressed',String(c===card)));if(window.matchMedia?.('(max-width: 680px)').matches)article.scrollIntoView({block:'nearest'});status.textContent=topicProfile(scores).total+' story openings recorded locally.';reveal.disabled=false;if(shown)report()};feed.append(card);return card});
  function report(){const p=topicProfile(scores);const choice=p.topic?recommendations[p.topic]:['Something for everyone','Sample ad: general magazine subscription'];ad.replaceChildren(el('span','Fictional recommendation','story-topic'),el('h3',choice[0]),el('p',choice[1]),el('p',p.topic?'Why this ad? You opened more '+p.topic.toLowerCase()+' stories than any other topic.':'No single topic leads, so the model uses a general recommendation.','small'));ad.hidden=false;
  show([['Sample clicks',p.total],['Inferred interest',p.leaders.join(' / ')||'Not enough data'],...Object.entries(scores).map(([k,v])=>[k,v+' openings']),['Recent story openings',events.join(' • ')||'None'],['Recommendation',choice[1]],['Rule','Highest click count; ties use a general ad']]);mark();}
- const start=sceneAction(controls,'Start browsing',()=>{active=true;start.disabled=true;cards.forEach(c=>c.disabled=false);status.textContent='Browsing started. Open any story.';reset.disabled=false},true);
+ const start=sceneAction(controls,'Start browsing',()=>{active=true;start.disabled=true;cards.forEach(c=>c.disabled=false);status.textContent='Browsing started. Open any story.';reset.disabled=false;cards[0].focus()},true);
  const reveal=sceneAction(controls,'Reveal my recommendation',()=>{if(!active||!topicProfile(scores).total)return;shown=true;report();status.textContent='Recommendation revealed. Keep browsing to see it change.'});reveal.disabled=true;
- const reset=sceneAction(controls,'Reset experiment',()=>{active=false;shown=false;events=[];for(const k of Object.keys(scores))scores[k]=0;cards.forEach(c=>c.disabled=true);article.hidden=ad.hidden=true;article.replaceChildren();ad.replaceChildren();start.disabled=false;reveal.disabled=reset.disabled=true;status.textContent='Local choices cleared. Start again whenever you like.';show([['Sample clicks',0],['Inferred interest','Not enough data'],...Object.keys(scores).map(k=>[k,'0 openings'])]);mark()});reset.disabled=true;
+ const reset=sceneAction(controls,'Reset experiment',()=>{active=false;shown=false;events=[];for(const k of Object.keys(scores))scores[k]=0;cards.forEach(c=>{c.disabled=true;c.setAttribute('aria-pressed','false')});ad.hidden=true;placeholder();ad.replaceChildren();start.disabled=false;reveal.disabled=reset.disabled=true;status.textContent='Local choices cleared. Start again whenever you like.';show([['Sample clicks',0],['Inferred interest','Not enough data'],...Object.keys(scores).map(k=>[k,'0 openings'])]);mark()});reset.disabled=true;
  cleanup=()=>{active=false;events=[];for(const k of Object.keys(scores))scores[k]=0;article.replaceChildren();ad.replaceChildren()};
 }
 function mockMouse(){
  add('p','Try the mini target game. After you start, the page records pointer movement only inside the game area. Reveal the trail to see how much a normal page can observe.');
- const scene=sceneShell('Target practice','Click the numbered targets in order, as quickly or slowly as you like.');
+ const scene=sceneShell('Target practice','Click the five targets in order. There is no time limit.');scene.classList.add('game-scene');
  const controls=sceneControls(scene),status=sceneStatus(scene,'Start the game to begin recording.');
  const pad=el('div',undefined,'scene-game');scene.append(pad);
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 500');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('game-trail');
  const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('fill','none');line.setAttribute('stroke','#2458a0');line.setAttribute('stroke-width','4');line.setAttribute('stroke-linejoin','round');svg.append(line);svg.hidden=true;svg.style.display='none';pad.append(svg);
  const positions=[[18,24],[73,20],[42,48],[78,75],[20,76]];
  let active=false,done=false,points=[],moves=0,clicks=0,hits=0,shown=false;
- const targets=positions.map(([x,y],i)=>{const b=el('button',String(i+1),'game-target');b.type='button';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Target '+(i+1));b.disabled=true;pad.append(b);b.onclick=()=>{if(!active||i!==hits)return;hits++;b.disabled=true;b.classList.add('hit');if(hits===targets.length){active=false;done=true;status.textContent='Finished! Reveal the movement trail.';reveal.disabled=false;stop.disabled=true;if(shown)report()}else{targets[hits].disabled=false;status.textContent='Target '+(hits+1)+' of '+targets.length;if(shown)report()}};return b});
+ const targets=positions.map(([x,y],i)=>{const b=el('button',String(i+1),'game-target');b.type='button';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Target '+(i+1));b.disabled=true;pad.append(b);b.onclick=(event)=>{if(!active||i!==hits)return;hits++;b.disabled=true;b.classList.add('hit');if(hits===targets.length){active=false;done=true;status.textContent='Finished! Reveal the movement trail.';reveal.disabled=false;stop.disabled=true;if(shown)report()}else{targets[hits].disabled=false;if(event?.detail===0)targets[hits].focus();status.textContent='Target '+(hits+1)+' of '+targets.length;if(shown)report()}};return b});
  function report(){line.setAttribute('points',points.map(p=>p.join(',')).join(' '));svg.hidden=false;svg.style.display='block';show([['Pointer events',moves],['Clicks / taps',clicks],['Path points held',points.length],['Targets completed',hits+' / '+targets.length],['Scope','Game area only']]);mark()}
  let frame=0;function schedule(){if(shown&&!frame)frame=requestAnimationFrame(()=>{frame=0;if(shown)report()})}
  pad.addEventListener('pointermove',e=>{if(!active)return;points.push(movementSample(e.clientX,e.clientY,pad.getBoundingClientRect()));if(points.length>600)points.shift();moves++;schedule()});
  pad.addEventListener('pointerdown',()=>{if(active){clicks++;schedule()}});
- const start=sceneAction(controls,'Start game',()=>{active=true;done=false;shown=false;points=[];moves=clicks=hits=0;svg.hidden=true;svg.style.display='none';line.setAttribute('points','');targets.forEach((t,i)=>{t.disabled=i!==0;t.classList.remove('hit')});start.disabled=true;reveal.disabled=false;stop.disabled=false;reset.disabled=false;status.textContent='Target 1 of '+targets.length;show([['Pointer events',0],['Clicks / taps',0],['Path points held',0],['Scope','Game area only']]);mark()},true);
+ const start=sceneAction(controls,'Start game',()=>{active=true;done=false;shown=false;points=[];moves=clicks=hits=0;svg.hidden=true;svg.style.display='none';line.setAttribute('points','');targets.forEach((t,i)=>{t.disabled=i!==0;t.classList.remove('hit')});start.disabled=true;reveal.disabled=false;stop.disabled=false;reset.disabled=false;status.textContent='Target 1 of '+targets.length;targets[0].focus();show([['Pointer events',0],['Clicks / taps',0],['Path points held',0],['Scope','Game area only']]);mark()},true);
  const reveal=sceneAction(controls,'Reveal my trail',()=>{shown=true;report()});reveal.disabled=true;
  const stop=sceneAction(controls,'Stop recording',()=>{active=false;done=true;targets.forEach(t=>t.disabled=true);stop.disabled=true;status.textContent='Recording stopped. You can reveal or reset the trail.'});stop.disabled=true;
  const reset=sceneAction(controls,'Clear and start over',()=>{active=false;done=false;shown=false;points=[];moves=clicks=hits=0;line.setAttribute('points','');svg.style.display='none';targets.forEach(t=>{t.disabled=true;t.classList.remove('hit')});start.disabled=false;reveal.disabled=stop.disabled=reset.disabled=true;status.textContent='Trail cleared.';show([['Pointer events',0],['Clicks / taps',0],['Path points held',0],['Scope','Game area only']]);mark()});reset.disabled=true;
@@ -143,9 +143,9 @@ function mockMouse(){
 }
 function mockForm(){
  add('p','Imagine searching an online shop. Use a made-up search such as “blue backpack”. Start the experiment, type, then reveal what the page has noticed before you submit. Do not enter personal information.');
- const scene=sceneShell('Corner Shop','Fictional product search — no real shop or search service.');
+ const scene=sceneShell('Corner Shop','Everyday essentials for school, work and travel.');scene.classList.add('shop-scene');
  const form=el('form',undefined,'scene-form');const label=el('label','Search products');const input=el('input',undefined,'field');input.type='text';input.maxLength=100;input.placeholder='e.g. blue backpack';input.autocomplete='off';input.spellcheck=false;input.disabled=true;label.append(input);form.append(label);
- const submit=el('button','Search','primary');submit.type='submit';submit.disabled=true;form.append(submit);scene.append(form);
+ const submit=el('button','Search','primary');submit.type='submit';submit.disabled=true;form.append(submit);scene.append(form);const products=el('div',undefined,'shop-products');for(const [name,category] of [['Canvas backpack','Bags'],['Everyday notebook','Stationery'],['Travel bottle','Accessories']]){const product=el('div',undefined,'shop-product');const art=el('div',undefined,'shop-art');art.dataset.product=category;art.setAttribute('aria-hidden','true');product.append(art,el('strong',name),el('span',category,'story-topic'));products.append(product)}scene.append(products);
  const status=sceneStatus(scene,'Nothing is measured until you start.'),controls=sceneControls(scene);
  let active=false,revealed=false,submitted=false,n=0,last=0,first=0,gaps=0,len=0;
  function report(){show([['Input events',n],['Current length',len],['Mean event interval',n>1?Math.round(gaps/(n-1))+' ms':'Waiting'],['Elapsed',n?Math.round(last-first)+' ms':'0 ms'],['Submitted',submitted?'Yes — local simulation only':'No']]);mark()}
@@ -158,12 +158,12 @@ function mockForm(){
 }
 function mockAttention(){
  add('p','Read a short fictional magazine article, then switch tabs and come back. Start the experiment first. It measures the article’s scroll position and whether this tab is visible, not your other tabs or actual attention.');
- const scene=sceneShell('Weekend Journal','A fictional feature for the reading experiment.');
+ const scene=sceneShell('Weekend Journal','A short feature · Culture');scene.classList.add('reader-scene');
  const controls=sceneControls(scene),status=sceneStatus(scene,'Start reading to begin the local test.');
  const article=el('article',undefined,'scene-reader');article.tabIndex=0;article.setAttribute('aria-label','Scrollable fictional article');
- article.append(el('span','WEEKEND / CULTURE','story-topic'),el('h3','A day without a schedule'));
+ article.append(el('span','WEEKEND / CULTURE','story-topic'),el('h3','A day without a schedule'),el('p','A little time away from the usual routine.','reader-deck'));
  for(const p of ['The morning began with a walk through a quiet neighborhood. Shops were opening, and the first customers stopped for coffee before going about their day.','At the corner, a small bookstore had arranged its latest arrivals in the window. There was no particular reason to go inside, which made the visit all the more enjoyable.','Further down the street, the park offered a place to sit. A few people read newspapers, while others watched their dogs explore the grass.','The afternoon brought a change in weather. Clouds moved across the sky, and the streets became a little cooler. A short break turned into a longer conversation.','By evening, the lights in the shops were beginning to come on. A day with no planned destination had turned into a collection of small discoveries.','The next morning, the details were still fresh: the bookstore, the park bench and the sound of the city settling down. Sometimes an ordinary day is worth remembering.'])article.append(el('p',p));
- scene.append(article);let active=false,revealed=false,max=0,changes=0,hidden=0,since=null;
+ scene.append(article,el('p','Scroll inside the article to continue reading.','reader-hint'));let active=false,revealed=false,max=0,changes=0,hidden=0,since=null;
  function report(){show([['Maximum scroll',max+'%'],['Tab state',document.visibilityState],['Visibility changes',changes],['Time hidden',(elapsedHidden(hidden,since,performance.now())/1000).toFixed(1)+' s']]);mark()}
  function visibility(){if(!active)return;changes++;if(document.hidden){if(since===null)since=performance.now()}else if(since!==null){hidden=elapsedHidden(hidden,since,performance.now());since=null}if(revealed)report()}
  article.addEventListener('scroll',()=>{if(!active)return;max=Math.max(max,Math.round(article.scrollTop/Math.max(1,article.scrollHeight-article.clientHeight)*100));if(revealed)report()});
@@ -175,9 +175,24 @@ function mockAttention(){
 }
 labs[4]=mockMouse;labs[5]=mockForm;labs[6]=mockAttention;labs[8]=mockNews;
 
+
+function arrangeScene(){
+ const scene=$('activity').querySelector('.scene');if(!scene)return;
+ const controls=scene.querySelector('.scene-controls'),status=scene.querySelector('.scene-status');
+ if(!controls||!status)return;
+ const toolbar=el('div',undefined,'experiment-toolbar');
+ const first=controls.querySelector('button.primary');
+ const reset=Array.from(controls.querySelectorAll('button')).at(-1);
+ if(first)first.classList.add('start-action');if(reset)reset.classList.add('reset-action');
+ const reveal=Array.from(controls.querySelectorAll('button')).find(b=>/^Reveal/.test(b.textContent));if(reveal)reveal.classList.add('reveal-action');
+ toolbar.append(controls,status);scene.before(toolbar);
+ const link=el('a','View findings ↓','findings-link');link.href='#findings';link.hidden=true;toolbar.append(link);
+}
+
 const selected=Number(document.body.dataset.experiment);
 upgradeGuide(selected);
 if(selected===14)onlineCookie();
 else if([7,11,12].includes(selected)){if(cloudMode())({7:onlineNetwork,11:onlineStorage,12:onlineRequests})[selected]();else {add('p','This live experiment needs a secure connection to our official site.');const link=add('a','Open this experiment securely');link.href=TRACE_LAB.site+'/experiments/'+({7:'network-referrer',11:'cross-site-storage',12:'request-map'}[selected])+'.html';}}
 else if(Number.isInteger(selected)&&selected>=0&&selected<labs.length)labs[selected]();
+const findingPanel=$('evidence').closest('.half');if(findingPanel)findingPanel.id='findings';if([4,5,6,8].includes(selected))arrangeScene();
 window.addEventListener('pagehide',e=>{if(!e.persisted)cleanup()});
