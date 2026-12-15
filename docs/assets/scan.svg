@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 350" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="0" x2="0.85" y1="0" y2="1">
+      <stop stop-color="#698bff"/><stop offset=".46" stop-color="#315fff"/><stop offset="1" stop-color="#263ae8"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#299dff" stop-opacity="0"/><stop offset=".24" stop-color="#24ccef"/>
+      <stop offset=".5" stop-color="#43f9e4"/><stop offset=".76" stop-color="#24ccef"/><stop offset="1" stop-color="#299dff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glow" x2="0" y2="1">
+      <stop stop-color="#39eaff" stop-opacity="0"/><stop offset="1" stop-color="#3fefff" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="0.2" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#f4f8ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-50%" width="220%" height="230%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7"/>
+      <feColorMatrix values="0 0 0 0 0.13  0 0 0 0 0.26  0 0 0 0 0.75  0 0 0 .15 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <rect id="box" x="-30" y="-30" width="60" height="60" rx="16" fill="url(#tile)" stroke="#c9d9ff" stroke-width="1.2"/>
+    <path id="plus" d="M-4 0h8M0 -4v8" stroke="#8eacff" stroke-width="1.5"/>
+    <circle id="port" r="4" fill="#f6faff" stroke="#7399ff" stroke-width="2"/>
+  </defs>
+  <g stroke="#89a8ff" stroke-width="1.4" stroke-dasharray="4 5" stroke-linecap="round">
+    <path d="M68 107v12q0 10 10 10h47l27 27M396 114h17q10 0 10-10V85q0-10 10-10h20M104 248h46q10 0 10-10v-26M383 217h28q10 0 10 10v30q0 10 10 10h39"/>
+  </g>
+  <use xlink:href="#port" x="152" y="156"/><use xlink:href="#port" x="396" y="114"/>
+  <use xlink:href="#port" x="160" y="212"/><use xlink:href="#port" x="383" y="217"/>
+  <use xlink:href="#plus" x="121" y="38"/><use xlink:href="#plus" x="27" y="191"/>
+  <use xlink:href="#plus" x="376" y="318"/><use xlink:href="#plus" x="492" y="161"/>
+  <use xlink:href="#plus" x="188" y="303"/><use xlink:href="#plus" x="342" y="29"/>
+  <g stroke="#557cfc" stroke-width="2.4" stroke-linecap="round">
+    <path d="M160 88V71q0-9 9-9h17M354 62h17q9 0 9 9v17M380 262v17q0 9-9 9h-17M186 288h-17q-9 0-9-9v-17"/>
+  </g>
+  <!-- Broken ridges of the whorl -->
+  <g transform="translate(270 174) rotate(17)" stroke="#345df6" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="url(#ink) #345df6" d="M-89 5c-5-40 8-74 43-93C2-114 67-95 85-40M89-27c5 20 0 42 8 55
+    M-85 42c1-12-3-18-3-27M-74 58c3-26-9-42-7-74Q-79-47-59-66M-49-74C-6-107 72-85 80-27c4 27-1 43 13 70
+    M-67 70c11-27-5-46-5-87 1-62 97-89 132-34M66-41C78-16 66 17 87 56
+    M-60 78c11-21 7-34 2-52M-60 16c-13-56 6-86 49-87 32-2 58 15 66 35 11 27 0 64 26 102
+    M-52 84c11-16 10-38 4-61-9-34-10-69 24-81M-12-62C25-65 48-46 50-16c2 24-2 59 23 90
+    M-43 90c8-12 12-33 6-57C-47-6-52-46-14-52 25-59 41-33 41-10M41 2c0 28 3 55 24 79
+    M-34 94c8-17 10-36 7-53M-30 30C-43-20-38-49 0-43 25-39 31-26 31-1c0 37 1 55 25 89
+    M-24 97C-8 63-24 29-27-1c-2-19 2-34 23-33M6-32c14 3 16 17 16 31 0 34 3 64 25 94
+    M-13 99C-6 81-7 56-12 35c-2-13-13-53 1-59 19-7 24 8 24 23M13 11q0 53 24 85
+    M-3 99c7-28 0-57-4-77-4-22-6-39 3-38 10 0 6 27 9 47 3 28 8 48 21 68M7 99c0-9-1-15-3-22M-4 11q-1-9 0-16M16 98q-1-7-3-13"/>
+  </g>
+  <path fill="url(#glow)" d="M160 139h220v49H160z"/>
+  <rect fill="url(#beam)" x="108" y="186" width="324" height="4"/>
+  <path stroke="white" stroke-width="1.2" d="M175 188h190"/>
+  <g stroke="#345df6" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(68 78) rotate(-10)" filter="url(#shadow)">
+      <use xlink:href="#box"/>
+      <path d="M2-15a15 15 0 1 0 13 13Q10-2 9-8 2-9 2-15Z" fill="#dfe9ff"/>
+      <path d="M-6-6h.2M-1 2h.2M-7 6h.2M7 6h.2M11-14h.2" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(474 75) rotate(10)" filter="url(#shadow)">
+      <use xlink:href="#box"/>
+      <path d="M-17 0Q0-24 17 0 0 24-17 0Z" fill="#e1eaff"/>
+      <circle r="5.5" fill="#527bff"/><circle cx="2" cy="-2" r="1.6" fill="white" stroke="none"/>
+    </g>
+    <g transform="translate(83 248) rotate(8)" filter="url(#shadow)">
+      <use xlink:href="#box"/>
+      <path d="M-7-8 14 0l-8 4 8 8-4 4-8-8-3 7Z" fill="#a9c9ff"/>
+      <path d="M-15-6h3M-13-15l3 3M-5-18v4M-15 2l4-3M1-10l3-3"/>
+    </g>
+    <g transform="translate(469 266) rotate(-10)" filter="url(#shadow)">
+      <use xlink:href="#box"/>
+      <path d="M-13-10v20c0 7 26 7 26 0v-20" fill="#dceaff"/>
+      <ellipse cy="-10" rx="13" ry="5" fill="#f5faff"/><path d="M-13 0c0 7 26 7 26 0"/>
+    </g>
+  </g>
+</svg>

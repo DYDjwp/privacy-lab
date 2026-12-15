@@ -1,2 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Can a browser remember something without cookies? · Trace Lab</title><link rel="stylesheet" href="../assets/sp.css"><link rel="stylesheet" href="../assets/lab.css?v=1.0"><link rel="stylesheet" href="../assets/explore.css?v=1.1"></head><body data-experiment="extra-cache"><header><a class="brand" href="../index.html">Trace Lab</a><a class="small" href="../resources.html">Research &amp; references</a></header><main><p class="breadcrumb"><a href="../index.html">← All experiments</a></p><p class="experiment-number">Experiment 18 · Cache storage and ETag</p><h1>Can a browser remember something without cookies?</h1><p class="intro">A browser often saves files so it does not have to download them again. Stored state can survive a page reload even when it is not a cookie.</p><p class="lab-mode">Local test + clearly labeled simulation</p><section class="lab extra-lab"><h2>Try it</h2><p>Save a fixed sample document in a dedicated browser CacheStorage entry, reload and check it. Then explore a fictional HTTP cache conversation.</p><div id="demo"><noscript>Enable JavaScript to run this demonstration.</noscript></div><div id="extra-result" class="extra-result" role="status">Ready when you are.</div></section><section class="lesson-mechanism"><h2>How it works</h2><ol class="lesson-flow"><li><span class="flow-number">1</span><span>A resource is saved locally</span></li><li><span class="flow-number">2</span><span>A later visit may reuse the stored state</span></li><li><span class="flow-number">3</span><span>HTTP validators can tell servers whether a cached version is current</span></li></ol><aside class="lesson-limit"><h3>What this does not prove</h3><p>CacheStorage is not the browser HTTP cache. The ETag conversation below is simulated and uses a fixed version label, never a visitor identifier. It does not test cache tracking or cross-site recognition.</p></aside></section><section class="explanation"><h2>What you can do</h2><p>Clearing site data may remove stored state; HTTP cache and application storage may be controlled separately. Browser partitioning limits some cross-site uses.</p><details class="technical"><summary>Further reading</summary><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="noopener noreferrer">HTTP caching</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag" rel="noopener noreferrer">ETag</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage" rel="noopener noreferrer">CacheStorage</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" rel="noopener noreferrer">Service Worker API</a></li></ul></details><p><a href="storage-cookies.html">Continue to a related experiment →</a></p></section></main><footer class="site-footer">Trace Lab v1.1 · <a href="../resources.html">Research &amp; references</a> · <a href="../assets/LICENSE-spcss.md">CSS license</a></footer><script src="../assets/config.js" defer></script><script src="../assets/explore.js?v=1.1" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Can a browser remember something without cookies? · Trace Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/lab.css?v=2">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-experiment="extra-cache">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="34" height="34">Trace Lab</a>
+    <nav aria-label="Main">
+      <a href="../index.html#experiments" aria-current="page">Experiments</a>
+      <a href="../tour.html">Guided tour</a>
+      <a href="../resources.html">Research</a>
+    </nav>
+    <a class="repo" href="https://github.com/DYDjwp/privacy-lab" rel="noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <div class="trail">
+    <a href="../index.html#experiments">← All experiments</a>
+    <span>Experiment 18 of 27</span>
+  </div>
+  <div class="heading">
+    <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3zm2 5v12h14V9m-9 5h4"/></svg></span>
+    <div><p class="eyebrow">Cache &amp; ETag</p>
+      <h1>Can a browser remember something without cookies?</h1>
+      <p class="intro">A browser often saves files so it does not have to download them again. Stored state can survive a page reload even when it is not a cookie.</p>
+      <p class="lab-mode">Local test + clearly labeled simulation</p>
+    </div>
+  </div>
+<section class="lab extra-lab"><h2>Try it</h2>
+<p>Save a fixed sample document in a dedicated browser CacheStorage entry, reload and check it. Then explore a fictional HTTP cache conversation.</p>
+<div id="demo"><noscript>Enable JavaScript to run this demonstration.</noscript></div>
+<div class="extra-result">
+  <h2 class="result-heading">Results</h2>
+  <div id="extra-result" role="status">Ready when you are.</div>
+</div></section>
+<section class="lesson-mechanism"><h2>How it works</h2>
+<ol class="lesson-flow">
+<li>
+<span class="flow-number">1</span><span>A resource is saved locally</span>
+</li>
+<li>
+<span class="flow-number">2</span><span>A later visit may reuse the stored state</span>
+</li>
+<li>
+<span class="flow-number">3</span><span>HTTP validators can tell servers whether a cached version is current</span>
+</li>
+</ol>
+<aside class="lesson-limit"><h3>What this does not prove</h3>
+<p>CacheStorage is not the browser HTTP cache. The ETag conversation below is simulated and uses a fixed version label, never a visitor identifier. It does not test cache tracking or cross-site recognition.</p></aside></section>
+<section class="explanation"><h2>What you can do</h2>
+<p>Clearing site data may remove stored state; HTTP cache and application storage may be controlled separately. Browser partitioning limits some cross-site uses.</p>
+<details class="technical"><summary>Further reading</summary><ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" rel="noopener noreferrer">HTTP caching</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag" rel="noopener noreferrer">ETag</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage" rel="noopener noreferrer">CacheStorage</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" rel="noopener noreferrer">Service Worker API</a></li>
+</ul></details><p><a href="storage-cookies.html">Continue to a related experiment →</a></p></section>
+  <nav class="page-nav" aria-label="Adjacent experiments"><a href="../experiments/referrer-policy.html">← Referrer policy</a><a href="../experiments/storage-partitioning.html">Storage partitioning →</a></nav>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zm1 0V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg> Trace Lab · No sign-in or analytics</span>
+  <a href="../resources.html">Research &amp; references</a>
+  <a href="../assets/LICENSE-inter.txt">Font license</a>
+</div></footer>
+<script src="../assets/config.js?v=2" defer></script>
+<script src="../assets/explore.js?v=2" defer></script>
+</body>
+</html>
