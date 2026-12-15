@@ -1,6 +1,12 @@
-# Trace Lab v0.5 — GitHub Pages + Cloudflare Worker
+# Trace Lab — GitHub Pages + Cloudflare Worker
 
-15 independent experiment pages, directory homepage, local SPCSS CSS. The canonical site is `https://privacy.bearcsclub.com`; the existing Worker is `https://privacy.evandou0908.workers.dev`. No database or application-level logging. Network tests run on explicit interaction. GitHub and Cloudflare may independently process and retain platform/security logs. Random lab IDs are stored only in the browser and can be cleared.
+27 independent experiments, a searchable directory, a four-step tour and a research library. The site uses local SVG artwork and Inter fonts. The canonical site is `https://privacy.bearcsclub.com`; the existing Worker is `https://privacy.evandou0908.workers.dev`. No database or application-level logging. Network tests run on explicit interaction. GitHub and Cloudflare may independently process and retain platform/security logs. Random lab IDs are stored only in the browser and can be cleared.
+
+## Preview and test
+
+Run `python3 -m http.server 8000 --directory docs` and open [the directory](http://localhost:8000/). The catalog filters and tour run without sending search terms or saving progress. Live tests that check the site origin require the official HTTPS host.
+
+Run `node --test tests/*.mjs` with a recent Node.js version. No frontend build is required. The catalog, tour and research index are static HTML. Shared styling lives in `lab.css`, with page-specific rules in `catalog.css`, `lesson.css` and `scenes.css`. Inter Latin subsets are distributed under the [SIL Open Font License](docs/assets/LICENSE-inter.txt).
 
 ## 1. Cloudflare Worker (existing `privacy` Worker)
 
@@ -14,7 +20,7 @@ The canonical site is needed for network tests, because the Worker only allows t
 
 ## 3. Test deployed site
 
-* Open the homepage. No experimental JavaScript runs there. Select Network & referrer → Inspect cross-site request. The Worker returns its actual received metadata. GitHub Pages cannot echo server request headers, so the other control is direct top-level navigation to the Worker, not a same-origin API on Pages.
+* Open the homepage. Search and topic filters run locally. Select IP address & referrer → Show what the server knows. The Worker returns its actual received metadata. GitHub Pages cannot echo server request headers, so the other control is direct top-level navigation to the Worker, not a same-origin API on Pages.
 * Cross-site storage: load the tracker frame and create/check/clear sample IDs. Compare against the Worker as a top-level tab. No second independent top-level website is configured by default.
 * Request map: request a real same-origin static CSS file and two cross-site Worker resources. Failure is inconclusive; pixel is fetched through CORS, not a covert beacon.
 * HTTP-only cookie: open the top-level Worker control. Create, reload, check, and clear. Cookie is host-only, HttpOnly, Secure, SameSite=Strict, expires after 24 hours. It is not a cookie on the GitHub Pages host.
@@ -22,9 +28,9 @@ The canonical site is needed for network tests, because the Worker only allows t
 
 ## Tests and limitations
 
-`node --test tests/worker.test.mjs` passes six local mock Request/Response tests (health, CORS, metadata filtering, navigation, pixel, embedded script syntax, cookie create/check/clear). All 16 main site HTML documents' local links were checked; JS syntax checked. No live deployment performed. Actual Cloudflare TLS, GitHub Pages DNS, browser CORS and cookie behavior require live testing after deployment. GitHub Pages does not apply Cloudflare Pages `_headers`; the original referrer meta tag is retained, and Worker responses carry their own security headers.
+`node --test tests/worker.test.mjs` passes six local mock Request/Response tests (health, CORS, metadata filtering, navigation, pixel, embedded script syntax, cookie create/check/clear). The catalog tests check local navigation, assets and tour links. No live deployment performed. Actual Cloudflare TLS, GitHub Pages DNS, browser CORS and cookie behavior require live testing after deployment. GitHub Pages does not apply Cloudflare Pages `_headers`; the original referrer meta tag is retained, and Worker responses carry their own security headers.
 
-SPCSS license: docs/assets/LICENSE-spcss.md. GitHub custom domain instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+GitHub custom domain instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
 ## Frontend v0.9
 The local experiments retain their existing scope. The mouse trail uses bounded adaptive sampling (maximum 600 displayed points); repeat story visits do not affect the toy recommendation; typing counts grapheme clusters when supported; reading scroll is clamped; browser comparisons use the same canvas drawing as the standalone experiment and distinguish unavailable signals. Snapshot format v2 requires a fresh baseline. Run `node --test tests/algorithms.test.mjs tests/worker.test.mjs` with a recent Node.js version. No Worker API or deployment changes are required.

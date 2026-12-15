@@ -89,8 +89,7 @@ function upgradeGuide(id){
  $('run-status').textContent='Ready when you are';const empty=$('evidence').querySelector('.empty');if(empty)empty.textContent='Try the experiment to reveal what the page or test server actually sees.';
  const note=document.querySelector('.half .note'),section=el('section',undefined,'explanation');section.append(el('h2','What this means for your privacy'),el('p',lesson),el('h3','What you can do'),el('p',protect));
  const detail=el('details',undefined,'technical');detail.append(el('summary','About the technique: '+tech));if(note){detail.append(el('p',note.textContent.replace(/^Why it matters/,'').trim()));note.remove()}section.append(detail);
- const nav=document.querySelector('.page-nav');nav.before(section);for(const a of nav.querySelectorAll('a')){const other=GUIDE.find(x=>a.getAttribute('href')===x[0]+'.html');if(other)a.textContent=(a.textContent.startsWith('←')?'← ':'')+other[2]+(a.textContent.endsWith('→')?' →':'')}
- const small=document.querySelector('header .small');if(small)small.textContent='An interactive privacy guide';const foot=document.querySelector('footer');if(foot?.firstChild?.nodeType===3)foot.firstChild.nodeValue=foot.firstChild.nodeValue.replace('v0.5','v1.0');
+ document.querySelector('.page-nav').before(section);
  if([4,5,6,8].includes(id))$('evidence').setAttribute('aria-live','off');
 }
 

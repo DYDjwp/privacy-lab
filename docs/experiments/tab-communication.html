@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Can two tabs of the same website talk to each other? · Trace Lab</title><link rel="stylesheet" href="../assets/sp.css"><link rel="stylesheet" href="../assets/lab.css?v=1.0"><link rel="stylesheet" href="../assets/explore.css?v=1.1"></head><body data-experiment="extra-channel"><header><a class="brand" href="../index.html">Trace Lab</a><a class="small" href="../resources.html">Research &amp; references</a></header><main><p class="breadcrumb"><a href="../index.html">← All experiments</a></p><p class="experiment-number">Experiment 26 · BroadcastChannel</p><h1>Can two tabs of the same website talk to each other?</h1><p class="intro">When you sign out in one tab, another tab of the same website can update too. Pages can exchange messages without sending them to a server.</p><p class="lab-mode">Live local messaging · fixed messages</p><section class="lab extra-lab"><h2>Try it</h2><p>Open the same experiment in a second tab, connect both tabs, and send a fixed sample message. Disconnect when finished. A second tab may need to be opened manually.</p><div id="demo"><noscript>Enable JavaScript to run this demonstration.</noscript></div><div id="extra-result" class="extra-result" role="status">Ready when you are.</div></section><section class="lesson-mechanism"><h2>How it works</h2><ol class="lesson-flow"><li><span class="flow-number">1</span><span>Tabs join a named channel</span></li><li><span class="flow-number">2</span><span>The browser delivers a message locally</span></li><li><span class="flow-number">3</span><span>A listening context can react</span></li></ol><aside class="lesson-limit"><h3>What this does not prove</h3><p>This uses the same origin and storage partition. It sends only a fixed message and does not discover unrelated tabs, track visitors or transmit data to a server.</p></aside></section><section class="explanation"><h2>What you can do</h2><p>Close the experiment channels when done. Browser partitioning limits communication in some embedded contexts.</p><details class="technical"><summary>Further reading</summary><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API" rel="noopener noreferrer">Broadcast Channel API</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning" rel="noopener noreferrer">State partitioning</a></li></ul></details><p><a href="storage-partitioning.html">Continue to a related experiment →</a></p></section></main><footer class="site-footer">Trace Lab v1.2 · <a href="../resources.html">Research &amp; references</a></footer><script src="../assets/explore.js?v=1.2" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Can two tabs of the same website talk to each other? · Trace Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/lab.css?v=2">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-experiment="extra-channel">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="34" height="34">Trace Lab</a>
+    <nav aria-label="Main">
+      <a href="../index.html#experiments" aria-current="page">Experiments</a>
+      <a href="../tour.html">Guided tour</a>
+      <a href="../resources.html">Research</a>
+    </nav>
+    <a class="repo" href="https://github.com/DYDjwp/privacy-lab" rel="noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <div class="trail">
+    <a href="../index.html#experiments">← All experiments</a>
+    <span>Experiment 26 of 27</span>
+  </div>
+  <div class="heading">
+    <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h14v11H9l-6 4zM17 9h4v12l-4-4h-5"/></svg></span>
+    <div><p class="eyebrow">Tab communication</p>
+      <h1>Can two tabs of the same website talk to each other?</h1>
+      <p class="intro">When you sign out in one tab, another tab of the same website can update too. Pages can exchange messages without sending them to a server.</p>
+      <p class="lab-mode">Live local messaging · fixed messages</p>
+    </div>
+  </div>
+<section class="lab extra-lab"><h2>Try it</h2>
+<p>Open the same experiment in a second tab, connect both tabs, and send a fixed sample message. Disconnect when finished. A second tab may need to be opened manually.</p>
+<div id="demo"><noscript>Enable JavaScript to run this demonstration.</noscript></div>
+<div class="extra-result">
+  <h2 class="result-heading">Results</h2>
+  <div id="extra-result" role="status">Ready when you are.</div>
+</div></section>
+<section class="lesson-mechanism"><h2>How it works</h2>
+<ol class="lesson-flow">
+<li>
+<span class="flow-number">1</span><span>Tabs join a named channel</span>
+</li>
+<li>
+<span class="flow-number">2</span><span>The browser delivers a message locally</span>
+</li>
+<li>
+<span class="flow-number">3</span><span>A listening context can react</span>
+</li>
+</ol>
+<aside class="lesson-limit"><h3>What this does not prove</h3>
+<p>This uses the same origin and storage partition. It sends only a fixed message and does not discover unrelated tabs, track visitors or transmit data to a server.</p></aside></section>
+<section class="explanation"><h2>What you can do</h2>
+<p>Close the experiment channels when done. Browser partitioning limits communication in some embedded contexts.</p>
+<details class="technical"><summary>Further reading</summary><ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API" rel="noopener noreferrer">Broadcast Channel API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning" rel="noopener noreferrer">State partitioning</a></li>
+</ul></details><p><a href="storage-partitioning.html">Continue to a related experiment →</a></p></section>
+  <nav class="page-nav" aria-label="Adjacent experiments"><a href="../experiments/client-hints.html">← Client hints</a><a href="../experiments/beacon-lifecycle.html">Leaving a page →</a></nav>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zm1 0V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg> Trace Lab · No sign-in or analytics</span>
+  <a href="../resources.html">Research &amp; references</a>
+  <a href="../assets/LICENSE-inter.txt">Font license</a>
+</div></footer>
+<script src="../assets/explore.js?v=2" defer></script>
+</body>
+</html>

@@ -1,2 +1,266 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Experiments · Trace Lab</title><link rel="stylesheet" href="assets/sp.css"><link rel="stylesheet" href="assets/lab.css?v=1.0"></head><body><header><a class="brand" href="index.html">Trace Lab</a><span class="small">An interactive privacy guide</span></header><main><h1>How much do websites know about you?</h1><p class="intro">You do not have to sign up, share your name, or allow your location to leave clues online. Try everyday activities — reading news, searching a shop or playing a game — and see what the page can learn.</p><section class="learning-path"><h2>Start here: follow the clues</h2><p>Tracking does not always begin with your name. Follow four short experiments to see how everyday clues can become a profile.</p><ol><li><a href="experiments/network-referrer.html">Collect a clue</a><small>What a server can see from a single visit.</small></li><li><a href="experiments/storage-cookies.html">Remember a browser</a><small>How a site can recognize a return visit.</small></li><li><a href="experiments/cross-site-storage.html">Connect visits</a><small>Why an outside service may appear on different pages.</small></li><li><a href="experiments/interest-profiles.html">Make a guess</a><small>How browsing choices can turn into a fictional ad recommendation.</small></li></ol><p class="small" style="margin:12px 0 0">Or choose any of the 27 experiments below. No sign-in, quiz score, or required order.</p></section><p class="small">Experiments run when you choose. No sign-in, application analytics or advertising network. Some tests contact our separate lab server; hosting providers may process network logs.</p><h2 class="group-title">Your device and what it remembers</h2><ul class="catalog"><li><a href="experiments/device-signals.html"><span class="num">01</span><span><strong>What does a website know about my device?</strong><small>Reveal the details your browser shares without asking.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/storage-cookies.html"><span class="num">02</span><span><strong>Will a website remember me after I leave?</strong><small>Give this browser a random nickname, reload, and see if it is still remembered.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/canvas-fingerprint.html"><span class="num">03</span><span><strong>Can a picture give my browser a fingerprint?</strong><small>Draw the same picture twice and compare its digital signature.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/webgl-fingerprint.html"><span class="num">04</span><span><strong>Can a website tell what graphics hardware I use?</strong><small>Let your browser draw a small graphic and reveal its graphics clues.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/audio-fingerprint.html"><span class="num">05</span><span><strong>Can a website fingerprint me without hearing me?</strong><small>Run a silent audio calculation. Nothing is recorded from your microphone.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">What you do on a page</h2><ul class="catalog"><li><a href="experiments/tracking-links.html"><span class="num">06</span><span><strong>What can a link reveal about where I came from?</strong><small>Inspect a sample shopping link, then remove its tracking labels.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/mouse-clicks.html"><span class="num">07</span><span><strong>Can a website watch how I move my mouse?</strong><small>Play a short target game, then reveal the trail your pointer left behind.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/typing-behavior.html"><span class="num">08</span><span><strong>Can a website notice typing before I press Submit?</strong><small>Try a fictional shop search and reveal what was observed before you submit.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/attention-scrolling.html"><span class="num">09</span><span><strong>Can a website tell when I stop looking at it?</strong><small>Read a fictional magazine article and briefly switch tabs.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/interest-profiles.html"><span class="num">10</span><span><strong>Can a few clicks predict what I like?</strong><small>Browse a fictional news site and reveal a recommendation based on your choices.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">What other services can learn</h2><ul class="catalog"><li><a href="experiments/network-referrer.html"><span class="num">11</span><span><strong>Can a website tell where I am?</strong><small>See what a remote server learns from one request, without asking for location permission.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/cross-site-storage.html"><span class="num">12</span><span><strong>Can another website remember me here?</strong><small>Open the same pretend tracker inside this page and in its own tab. Compare what it remembers.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/request-map.html"><span class="num">13</span><span><strong>Can a page contact an advertising service?</strong><small>Send three test requests and see which receive a response.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">Try privacy protection</h2><ul class="catalog"><li><a href="experiments/compare-browsers.html"><span class="num">14</span><span><strong>Does changing my browser change what websites see?</strong><small>Save a snapshot, then compare it with another browser or privacy setting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">A closer look at cookies</h2><ul class="catalog"><li><a href="experiments/http-cookie.html"><span class="num">15</span><span><strong>Can a website remember me with a cookie its scripts cannot see?</strong><small>Create a cookie in a separate test page and compare what the server and scripts can read.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">Beyond cookies: more ways information moves</h2><ul class="catalog"><li><a href="experiments/tracking-pixel.html"><span class="num">16</span><span><strong>Can one tiny image reveal a visit?</strong><small>Tracking pixels · Live request · no visitor ID</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/referrer-policy.html"><span class="num">17</span><span><strong>Does a site need to know which page sent me?</strong><small>Referrer policy · Live requests · no new storage</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/cache-etag.html"><span class="num">18</span><span><strong>Can a browser remember something without cookies?</strong><small>Cache storage and ETag · Local test + clearly labeled simulation</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/storage-partitioning.html"><span class="num">19</span><span><strong>What if every website has its own cookie jar?</strong><small>Storage partitioning and CHIPS · Simulation · fictional sites only</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/hidden-intermediaries.html"><span class="num">20</span><span><strong>Is the address bar the whole story?</strong><small>Bounce tracking and CNAME cloaking · Simulation · no redirects or DNS requests</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/privacy-permissions.html"><span class="num">21</span><span><strong>Does refusing permission stop all tracking?</strong><small>Permissions and privacy signals · Local test · no permission prompts</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/webrtc-privacy.html"><span class="num">22</span><span><strong>How does a video call find a connection?</strong><small>WebRTC and network privacy · Interactive explanation · no network probing</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><h2 class="group-title">Behind the page: storage and communication</h2><ul class="catalog"><li><a href="experiments/indexeddb.html"><span class="num">23</span><span><strong>Can a website save a small database on my device?</strong><small>IndexedDB · Live local storage · fixed fictional record</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/sw-lab/index.html"><span class="num">24</span><span><strong>Can a webpage answer a request without its server?</strong><small>Service Worker · Live local test · isolated demo directory</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/client-hints.html"><span class="num">25</span><span><strong>Why does a website ask what kind of browser I use?</strong><small>User-Agent Client Hints · Live local test · low-entropy fields only</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/tab-communication.html"><span class="num">26</span><span><strong>Can two tabs of the same website talk to each other?</strong><small>BroadcastChannel · Live local messaging · fixed messages</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="experiments/beacon-lifecycle.html"><span class="num">27</span><span><strong>Can a page report activity when I leave?</strong><small>Beacon and page lifecycle · Simulation · no beacon sent</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul><section class="learning-path"><h2>Research library</h2><p>Learn what these mechanisms do, why websites use them, and how browser protections work.</p><a href="resources.html">Read the research &amp; technology guide →</a></section></main><footer class="site-footer">Trace Lab v1.2 · <a href="resources.html">Research &amp; references</a> · <a href="assets/LICENSE-spcss.md">CSS license</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Explore web privacy · Trace Lab</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/lab.css?v=2">
+  <link rel="stylesheet" href="assets/catalog.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Trace Lab</a>
+    <nav aria-label="Main">
+      <a href="index.html#experiments" aria-current="page">Experiments</a>
+      <a href="tour.html">Guided tour</a>
+      <a href="resources.html">Research</a>
+    </nav>
+    <a class="repo" href="https://github.com/DYDjwp/privacy-lab" rel="noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>What can websites<br><em>see about you?</em></h1>
+        <p>From cookies to browser fingerprints, discover the traces you leave online with short, hands-on experiments.</p>
+        <div class="actions">
+          <a class="cta" href="tour.html">Start guided tour <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="secondary" href="#experiments">Browse experiments <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <img src="assets/scan.svg" alt="" width="540" height="350">
+    </div>
+  </section>
+  <section class="wrap directory" id="experiments" aria-labelledby="catalog-title">
+    <div class="tools">
+      <h2 id="catalog-title">Experiments <span id="count" role="status" aria-atomic="true">27<span class="sr"> experiments</span></span></h2>
+      <label class="search" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0"/></svg><input type="search" id="search" placeholder="Search experiments" aria-label="Search experiments" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <div class="tools" hidden id="controls">
+      <div class="topics" role="group" aria-label="Filter by topic">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Device</button>
+        <button aria-pressed="false">Storage</button>
+        <button aria-pressed="false">Behavior</button>
+        <button aria-pressed="false">Network</button>
+        <button aria-pressed="false">Protection</button>
+      </div>
+      <div class="views" role="group" aria-label="Directory layout">
+        <button title="Grid view" aria-label="Grid view" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+        <button title="List view" aria-label="List view" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></button>
+      </div>
+    </div>
+    <ul class="catalog">
+    <li data-topic="Device" data-keywords="screen language time zone browser fingerprint cpu memory">
+      <a class="card" href="experiments/device-signals.html">
+        <span class="badge tone-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 21h8m-4-4v4"/></svg></span>
+        <div class="copy"><h3>Device signals</h3><p>Which details can a site read without asking for permission?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Storage" data-keywords="localStorage id browser">
+      <a class="card" href="experiments/storage-cookies.html">
+        <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2a10 10 0 1 0 9 9 5 5 0 0 1-5-4 5 5 0 0 1-4-5ZM8 8h.4M12 13h.4M7 15h.4M16 16h.4M19 2h.4M22 6h.4"/></svg></span>
+        <div class="copy"><h3>Cookies &amp; storage</h3><p>Can a website recognize you when you come back tomorrow?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Device" data-keywords="pixels signature">
+      <a class="card" href="experiments/canvas-fingerprint.html">
+        <span class="badge tone-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20h1a2.6 2.6 0 0 0 2.1-4c-1.2-1.8-.2-3.6 1.8-3.6H18c6.3 0 5.1-12.4-6-12.4ZM7 9h.6M11 6h.6M16 8h.6M6 14h.6"/></svg></span>
+        <div class="copy"><h3>Canvas fingerprinting</h3><p>How can drawing a picture help identify your browser?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Device" data-keywords="gpu fingerprint">
+      <a class="card" href="experiments/webgl-fingerprint.html">
+        <span class="badge tone-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></span>
+        <div class="copy"><h3>WebGL graphics</h3><p>What can a 3D drawing reveal about your graphics hardware?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Device" data-keywords="sound">
+      <a class="card" href="experiments/audio-fingerprint.html">
+        <span class="badge tone-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6"/></svg></span>
+        <div class="copy"><h3>Audio fingerprinting</h3><p>Can a site recognize your browser without using the microphone?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="url utm parameters click id">
+      <a class="card" href="experiments/tracking-links.html">
+        <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2m2.5 5.5a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg></span>
+        <div class="copy"><h3>Tracking links</h3><p>Which parts of a shopping link tell a store where you came from?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="clicks taps cursor">
+      <a class="card" href="experiments/mouse-clicks.html">
+        <span class="badge tone-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3 10 21l3-8 8-3ZM15 3v2m6 0-2 2m-3 9 5 5"/></svg></span>
+        <div class="copy"><h3>Mouse movements</h3><p>Play a target game and reveal the trail your pointer leaves behind.</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="keyboard input">
+      <a class="card" href="experiments/typing-behavior.html">
+        <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Zm1 4h.2M9 9h.2M13 9h.2M17 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M9 15h6"/></svg></span>
+        <div class="copy"><h3>Typing behavior</h3><p>What can a store see before you submit a search?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="visibility scroll">
+      <a class="card" href="experiments/attention-scrolling.html">
+        <span class="badge tone-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12-5 22 12 12 29 2 12Zm13 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0"/></svg></span>
+        <div class="copy"><h3>Scrolling &amp; attention</h3><p>Can a page tell when you switch tabs or stop reading?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="recommendation clicks">
+      <a class="card" href="experiments/interest-profiles.html">
+        <span class="badge tone-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11h3v10ZM11 21V3h3v18ZM18 21V7h3v14Z"/></svg></span>
+        <div class="copy"><h3>Interest profiles</h3><p>Pick a few stories and see which ad a fictional news site shows you.</p></div>
+        <span class="mode m2">Simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="network geolocation headers asn referer">
+      <a class="card" href="experiments/network-referrer.html">
+        <span class="badge tone-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0"/></svg></span>
+        <div class="copy"><h3>IP address &amp; referrer</h3><p>How close can a server get to your location from one visit?</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Storage" data-keywords="third party cookies iframe">
+      <a class="card" href="experiments/cross-site-storage.html">
+        <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12v12H3zM9 15v6h12V9h-6"/></svg></span>
+        <div class="copy"><h3>Cross-site storage</h3><p>Can a service embedded on another site recognize your browser?</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="ads analytics pixel">
+      <a class="card" href="experiments/request-map.html">
+        <span class="badge tone-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg></span>
+        <div class="copy"><h3>Request map</h3><p>How many different services can one page contact?</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Protection" data-keywords="protection fingerprint snapshot">
+      <a class="card" href="experiments/compare-browsers.html">
+        <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4M3 7v5m18 0v5"/></svg></span>
+        <div class="copy"><h3>Compare browsers</h3><p>See what changes when you switch browsers or privacy settings.</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Storage" data-keywords="http only">
+      <a class="card" href="experiments/http-cookie.html">
+        <span class="badge tone-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM9 12l2 2 4-5"/></svg></span>
+        <div class="copy"><h3>HttpOnly cookies</h3><p>Can a server remember you with a cookie the page can’t read?</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="newsletter">
+      <a class="card" href="experiments/tracking-pixel.html">
+        <span class="badge tone-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM8 8h8v8H8z"/></svg></span>
+        <div class="copy"><h3>Tracking pixels</h3><p>How can one tiny image reveal that you opened an email?</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Protection" data-keywords="referer headers">
+      <a class="card" href="experiments/referrer-policy.html">
+        <span class="badge tone-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9h13M11 4l5 5-5 5M21 4v16"/></svg></span>
+        <div class="copy"><h3>Referrer policy</h3><p>Compare what two links tell the next site about your last visit.</p></div>
+        <span class="mode m1">Live request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Storage" data-keywords="cache storage">
+      <a class="card" href="experiments/cache-etag.html">
+        <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3zm2 5v12h14V9m-9 5h4"/></svg></span>
+        <div class="copy"><h3>Cache &amp; ETag</h3><p>Can your browser remember a file after you clear cookies?</p></div>
+        <span class="mode m3">Local + simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Protection" data-keywords="chips cookies">
+      <a class="card" href="experiments/storage-partitioning.html">
+        <span class="badge tone-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h8v16H2zm12 0h8v16h-8z"/></svg></span>
+        <div class="copy"><h3>Storage partitioning</h3><p>What changes when each site gets its own cookie jar?</p></div>
+        <span class="mode m2">Simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="bounce tracking cname cloaking dns">
+      <a class="card" href="experiments/hidden-intermediaries.html">
+        <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14l-3-3M17 6l-3 3M21 18H7l3 3M7 18l3-3M3 12h.1M12 12h.1M21 12h.1"/></svg></span>
+        <div class="copy"><h3>Hidden redirects</h3><p>Who else might see your visit on the way to a website?</p></div>
+        <span class="mode m2">Simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Protection" data-keywords="camera microphone privacy signals">
+      <a class="card" href="experiments/privacy-permissions.html">
+        <span class="badge tone-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M11 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0Zm6 12a2 2 0 1 0-4 0 2 2 0 1 0 4 0"/></svg></span>
+        <div class="copy"><h3>Browser permissions</h3><p>What clues remain after you deny access to your location?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="relay ice">
+      <a class="card" href="experiments/webrtc-privacy.html">
+        <span class="badge tone-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v14H2zM15 10l7-4v12l-7-4"/></svg></span>
+        <div class="copy"><h3>WebRTC connections</h3><p>Compare two ways a video call can reach another device.</p></div>
+        <span class="mode m2">Simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Storage" data-keywords="database storage">
+      <a class="card" href="experiments/indexeddb.html">
+        <span class="badge tone-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0Zm0 0v12c0 5 18 5 18 0V6m-18 6c0 5 18 5 18 0"/></svg></span>
+        <div class="copy"><h3>IndexedDB</h3><p>Save a fictional shopping list and check what survives a reload.</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Network" data-keywords="offline cache">
+      <a class="card" href="experiments/sw-lab/index.html">
+        <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M12 11l-3 4h6l-3 3"/></svg></span>
+        <div class="copy"><h3>Service workers</h3><p>Can your browser answer a request without contacting the server?</p></div>
+        <span class="mode m4">Site request</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Device" data-keywords="user agent">
+      <a class="card" href="experiments/client-hints.html">
+        <span class="badge tone-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M6 6.5h.2M9 6.5h.2M8 14h8"/></svg></span>
+        <div class="copy"><h3>Client hints</h3><p>What browser and device details can a site request?</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="broadcastchannel">
+      <a class="card" href="experiments/tab-communication.html">
+        <span class="badge tone-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h14v11H9l-6 4zM17 9h4v12l-4-4h-5"/></svg></span>
+        <div class="copy"><h3>Tab communication</h3><p>Send a sample message between two tabs on the same site.</p></div>
+        <span class="mode m0">Local test</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li data-topic="Behavior" data-keywords="sendBeacon lifecycle">
+      <a class="card" href="experiments/beacon-lifecycle.html">
+        <span class="badge tone-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></span>
+        <div class="copy"><h3>Leaving a page</h3><p>How could a site report your activity as you close a tab?</p></div>
+        <span class="mode m2">Simulation</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </li>
+    </ul>
+    <div id="no-results" hidden>
+      <h3>No matching experiments</h3>
+      <p>Try another topic or search for a term like “cookies”.</p>
+      <button>Clear search and filters</button>
+    </div>
+    <details class="privacy"><summary>Where does my data go?</summary>
+      <p>Local tests run in your browser. Simulations use examples. A site request fetches a sample file from this site. Live requests contact our separate test server only when you choose. Hosting providers may keep network logs.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zm1 0V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg> Trace Lab · No sign-in or analytics</span>
+  <a href="resources.html">Research &amp; references</a>
+  <a href="assets/LICENSE-inter.txt">Font license</a>
+</div></footer>
+<script src="assets/catalog.js"></script>
+</body>
+</html>

@@ -1,2 +1,66 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Cross-site storage · Trace Lab</title><link rel="stylesheet" href="../assets/sp.css"><link rel="stylesheet" href="../assets/lab.css?v=1.0"></head><body data-experiment="11" class=""><header><a class="brand" href="../index.html">Trace Lab</a><span class="small">Interactive privacy lab · No analytics</span></header><main><p class="breadcrumb"><a href="../index.html">← All experiments</a></p><p class="experiment-number">Experiment 12 of 15</p><h1>Cross-site storage</h1><p class="intro">Compare storage in an embedded tracker and a top-level site. The tracker runs on a separate HTTPS site.</p><div class="lab"><div class="work"><div class="half"><h2 class="tag">Try it</h2><div id="activity"><noscript>Enable JavaScript to run this experiment.</noscript></div></div><div class="half"><h2 class="tag">What the website sees</h2><div id="run-status" class="run-status" role="status">Not run yet</div><div id="evidence" class="evidence" aria-live="polite"><div class="empty">Results appear here after you interact with the test.</div></div><div class="note"><strong>Why it matters</strong><br>Storage access depends on the top-level site and browser policy. A missing ID alone does not prove tracking is blocked.</div></div></div></div><div class="page-nav"><a href="network-referrer.html">← Network &amp; referrer</a><a href="request-map.html">Request map →</a></div></main><footer class="site-footer">Trace Lab v0.5 · <a href="https://developer.mozilla.org/en-US/docs/Web/Privacy" rel="noopener noreferrer">Privacy resources</a> · <a href="../assets/LICENSE-spcss.md">CSS license</a></footer><script src="../assets/config.js" defer></script><script src="../assets/online.js?v=0.9" defer></script><script src="../assets/experiments.js?v=1.0" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Can another website remember me here? · Trace Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/lab.css?v=2">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-experiment="11">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="34" height="34">Trace Lab</a>
+    <nav aria-label="Main">
+      <a href="../index.html#experiments" aria-current="page">Experiments</a>
+      <a href="../tour.html">Guided tour</a>
+      <a href="../resources.html">Research</a>
+    </nav>
+    <a class="repo" href="https://github.com/DYDjwp/privacy-lab" rel="noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.2 1.2a11.6 11.6 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <div class="trail">
+    <a href="../index.html#experiments">← All experiments</a>
+    <span>Experiment 12 of 27</span>
+  </div>
+  <div class="heading">
+    <span class="badge tone-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12v12H3zM9 15v6h12V9h-6"/></svg></span>
+    <div><p class="eyebrow">Cross-site storage</p>
+      <h1>Can another website remember me here?</h1>
+      <p class="intro">Open the same pretend tracker inside this page and in its own tab. Compare what it remembers.</p>
+    </div>
+  </div>
+<div class="lab"><div class="work">
+<div class="half">
+<h2 class="tag">Try it</h2>
+<div id="activity"><noscript>Enable JavaScript to run this experiment.</noscript></div>
+</div>
+<div class="half">
+<h2 class="tag">What the website sees</h2>
+<div id="run-status" class="run-status" role="status">Not run yet</div>
+<div id="evidence" class="evidence" aria-live="polite"><div class="empty">Results appear here after you interact with the test.</div></div>
+<div class="note">
+<strong>Why it matters</strong><br>Storage access depends on the top-level site and browser policy. A missing ID alone does not prove tracking is blocked.</div>
+</div>
+</div></div>
+  <nav class="page-nav" aria-label="Adjacent experiments"><a href="../experiments/network-referrer.html">← IP address &amp; referrer</a><a href="../experiments/request-map.html">Request map →</a></nav>
+  <nav class="tour-nav" hidden aria-label="Guided tour">
+    <a href="../tour.html">Tour overview</a>
+    <a class="cta" href="../experiments/interest-profiles.html?tour">Next · Make a prediction →</a>
+  </nav>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2zm1 0V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg> Trace Lab · No sign-in or analytics</span>
+  <a href="../resources.html">Research &amp; references</a>
+  <a href="../assets/LICENSE-inter.txt">Font license</a>
+</div></footer>
+<script src="../assets/config.js?v=2" defer></script>
+<script src="../assets/online.js?v=2" defer></script>
+<script src="../assets/experiments.js?v=2" defer></script>
+<script src="../assets/tour.js" data-step="3" defer></script>
+</body>
+</html>
