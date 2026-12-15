@@ -31,3 +31,6 @@ The local experiments retain their existing scope. The mouse trail uses bounded 
 
 ## Frontend v1.0 — guided explainer
 All 15 experiments include an everyday scenario, a three-step mechanism, explicit evidence limits, a follow-up comparison, optional knowledge check, and links to a related experiment and MDN. The device clues example uses a fixed fictional population, not real user data or a uniqueness estimate. No new analytics, storage, or Worker endpoints are introduced.
+
+## Frontend v1.2
+Five additional independent experiments: fixed-record IndexedDB, a narrowly scoped Service Worker answering one sample URL, low-entropy Client Hints, fixed-message BroadcastChannel, and a simulated Beacon lifecycle. All actions are explicit; no visitor identifiers or uploads. The worker registration is limited to `docs/experiments/sw-lab/` and can be unregistered from the experiment. No changes to the deployed Cloudflare Worker.
